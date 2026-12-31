@@ -1,0 +1,24 @@
+---
+import Page from '../../layouts/Page.astro';
+import Grid from '../../components/Grid.astro';
+import { allPieces, settings } from '../../lib';
+const pieces = await allPieces();
+const kinds = ['All', ...new Set(pieces.map((p) => p.data.for))];
+---
+<Page on="catalog" title="Catalog" description={`The Tattvah by SM catalog. ${settings.orders_line}`}>
+  <section class="top"><h1>Catalog</h1><div class="div"></div><p>{settings.orders_line}</p>
+    {kinds.length > 2 && <div class="chips" role="group" aria-label="Show">{kinds.map((k, i) => <button type="button" data-kind={k} class:list={{ on: !i }} aria-pressed={i ? 'false' : 'true'}>{k}</button>)}</div>}
+  </section>
+  <Grid pieces={pieces} />
+</Page>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.piece')];
+  const own = document.querySelector<HTMLElement>('.own')!;
+  for (const chip of chips) chip.addEventListener('click', () => {
+    for (const c of chips) { c.classList.toggle('on', c === chip); c.setAttribute('aria-pressed', String(c === chip)); }
+    for (const c of cards) c.hidden = chip.dataset.kind !== 'All' && c.dataset.for !== chip.dataset.kind;
+    const left = cards.filter((c) => !c.hidden).length % 3;
+    own.style.setProperty('--span', String(left ? 3 - left : 3));
+  });
+</script>

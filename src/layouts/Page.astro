@@ -1,0 +1,58 @@
+---
+import '@fontsource/forum/400.css';
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/500.css';
+import '@fontsource/alegreya-sans/700.css';
+import '../styles/site.css';
+import mark from '../assets/ornament/mark.svg?url';
+import name from '../assets/ornament/name.svg?url';
+import short from '../assets/ornament/name-short.svg?url';
+import { digits, link, settings } from '../lib';
+interface Props { title?: string; description?: string; on?: 'home' | 'catalog' | 'contact'; image?: string }
+const { title, on, description = settings.footer, image = link('/og.jpg') } = Astro.props;
+const full = title ? `${title} | Tattvah by SM` : 'Tattvah by SM | Modern Indian couture, made to order';
+const url = new URL(Astro.url.pathname, Astro.site);
+const preview = url.hostname.endsWith('github.io');
+const menu = [['home', '/', 'Home'], ['catalog', '/catalog/', 'Catalog'], ['contact', '/contact/', 'Contact']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" type="image/svg+xml" href={link('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tattvah by SM" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={{ mid: on === 'home' }}>
+      {on !== 'home' && <a class="logo" href={link('/')} aria-label="Tattvah by SM, home"><img class="m" src={mark} alt="" width="296" height="326" /><img class="n" src={short} alt="" width="948" height="118" /></a>}
+      <nav aria-label="Main">{menu.map(([key, path, label]) => <a href={link(path)} class:list={{ on: on === key }} aria-current={on === key ? 'page' : undefined}>{label}</a>)}</nav>
+    </header>
+    <main id="main">
+      {on !== 'home' && <div class="zari"></div>}
+      <slot />
+    </main>
+    <div class="zari"></div>
+    <footer class="weave">
+      <img src={name} alt="Tattvah by SM" width="948" height="216" />
+      <p>{settings.footer}</p>
+      <nav aria-label="Footer">
+        <a class="link" href={link('/catalog/')}>Catalog</a><a class="link" href={link('/contact/')}>Contact</a>
+        {settings.instagram && <a class="link" href={`https://www.instagram.com/${settings.instagram.replace(/^.*instagram\.com\//, '').replace(/[@/]/g, '')}/`}>Instagram</a>}
+        {digits(settings.whatsapp) && <a class="link" href={`https://wa.me/${digits(settings.whatsapp)}`}>WhatsApp</a>}
+        <a class="link" href={`mailto:${settings.email}`}>{settings.email}</a>
+      </nav>
+    </footer>
+  </body>
+</html>

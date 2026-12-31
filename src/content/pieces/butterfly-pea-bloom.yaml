@@ -1,0 +1,10 @@
+name: "Butterfly Pea Bloom Kasavu Skirt & Blouse Set"
+photo: "/src/assets/pieces/butterfly-pea-bloom.webp"
+for: "Women"
+availability: "Made to order"
+description: "A sophisticated blend of heritage and modernity.\nButterfly pea blooms in royal purple adorn a multi layered Kasavu skirt with a dramatic high low train, paired with a high neck blouse featuring puff Kasavu sleeves with floral embroidery and golden borders."
+details: []
+closeups: ["/src/assets/pieces/butterfly-pea-bloom-detail-1.webp", "/src/assets/pieces/butterfly-pea-bloom-detail-2.webp"]
+home: true
+hidden: false
+order: 10

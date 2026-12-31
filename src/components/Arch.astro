@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+import frame from '../assets/ornament/arch.svg?url';
+import { photo } from '../lib';
+interface Props { src: string; alt: string; first?: boolean }
+const { src, alt, first } = Astro.props;
+const img = photo(src);
+---
+<div class="arch"><div class="win">{img && <Image src={img} alt={alt} widths={[400, 700, 1000]} sizes="(max-width:700px) 82vw, 500px" quality={84} loading={first ? 'eager' : 'lazy'} fetchpriority={first ? 'high' : 'auto'} decoding={first ? 'sync' : 'auto'} />}</div><img src={frame} alt="" width="600" height="1036" /></div>

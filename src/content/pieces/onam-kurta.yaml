@@ -1,0 +1,10 @@
+name: "Onam Festive Men's Kurta"
+photo: "/src/assets/pieces/onam-kurta.webp"
+for: "Men"
+availability: "Made to order"
+description: "Vivid emerald threads are handwoven into a timeless canvas, crowned by a gold zari border that glimmers with every gesture."
+details: ["Crafted on traditional looms for a tactile, heirloom-quality drape", "Opulent gold zari edging adds an unmistakable note of grandeur", "Generous length offers endless styling possibilities: drape, wrap, or layer"]
+closeups: ["/src/assets/pieces/onam-kurta-detail-1.webp", "/src/assets/pieces/onam-kurta-detail-2.webp"]
+home: true
+hidden: false
+order: 20

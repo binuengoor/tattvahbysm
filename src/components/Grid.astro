@@ -1,0 +1,17 @@
+---
+import Arch from './Arch.astro';
+import { link, settings, type Piece } from '../lib';
+interface Props { pieces: Piece[] }
+const { pieces } = Astro.props;
+const left = pieces.length % 3;
+---
+<div class="pieces weave">
+  {pieces.map((p) => (
+    <a class="piece" href={link(`/catalog/${p.id}/`)} data-for={p.data.for}>
+      <Arch src={p.data.photo} alt={p.data.name} /><div class="div"></div><h3>{p.data.name}</h3><p>{p.data.availability}</p>
+    </a>
+  ))}
+  <div class="own" style={`--span:${left ? 3 - left : 3}`}>
+    <h3>{settings.orders_line}</h3><p>Reach out to begin yours.</p><a class="btn" href={link('/contact/')}>Reach out for custom orders</a>
+  </div>
+</div>

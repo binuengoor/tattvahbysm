@@ -1,0 +1,45 @@
+---
+import Page from '../layouts/Page.astro';
+import { allPieces, digits, settings } from '../lib';
+const pieces = await allPieces();
+---
+<Page on="contact" title="Contact" description={`${settings.orders_line} ${settings.contact_text}`}>
+  <section class="ask weave">
+    <div><h1>Contact</h1><div class="div"></div><p>{settings.orders_line} {settings.contact_text}</p>
+      <a class="mail" href={`mailto:${settings.email}`}>{settings.email}</a>
+      {digits(settings.whatsapp) && <div class="ways"><a class="link" href={`https://wa.me/${digits(settings.whatsapp)}`}>WhatsApp {settings.whatsapp}</a></div>}
+    </div>
+    <form class="enq" id="enq" data-to={settings.email}>
+      <label>Name<input name="name" autocomplete="name" required /></label>
+      <label>Email<input name="mail" type="email" autocomplete="email" required /></label>
+      <label>Piece<select name="piece"><option>Something new</option>{pieces.map((p) => <option data-id={p.id}>{p.data.name}</option>)}</select></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+      <label class="wide">Comment<textarea name="text"></textarea></label>
+      <div class="wide"><button class="btn full">Write the email</button></div>
+    </form>
+    <div class="enq" id="ready" hidden tabindex="-1">
+      <p style="margin-bottom:14px">Your email is ready. Nothing has been sent yet.</p><pre></pre>
+      <div class="row" style="justify-content:flex-start"><a class="btn full" id="open">Open in my email app</a><button type="button" class="btn" id="copy">Copy the text</button><button type="button" class="btn" id="back">Change it</button></div>
+    </div>
+  </section>
+</Page>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enq')!;
+  const ready = document.querySelector<HTMLElement>('#ready')!;
+  const text = ready.querySelector('pre')!;
+  const wanted = new URLSearchParams(location.search).get('piece');
+  for (const o of form.querySelectorAll('option')) if (wanted && o.dataset.id === wanted) o.selected = true;
+  const show = (done: boolean) => { form.hidden = done; ready.hidden = !done; if (done) ready.focus(); };
+  form.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const data = new FormData(form), g = (k: string) => String(data.get(k) ?? '').trim();
+    text.textContent = `Hello,\n\nI would like to ask about: ${g('piece')}\n${g('phone') ? `Phone: ${g('phone')}\n` : ''}${g('text') ? `\n${g('text')}\n` : ''}\n${g('name')}\n${g('mail')}`;
+    ready.querySelector<HTMLAnchorElement>('#open')!.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(`Custom order: ${g('piece')}`)}&body=${encodeURIComponent(text.textContent)}`;
+    show(true);
+  });
+  ready.querySelector('#back')!.addEventListener('click', () => show(false));
+  ready.querySelector('#copy')!.addEventListener('click', async (ev) => {
+    const b = ev.currentTarget as HTMLButtonElement;
+    try { await navigator.clipboard.writeText(text.textContent ?? ''); b.textContent = 'Copied'; } catch { b.textContent = 'Select the text to copy'; }
+  });
+</script>

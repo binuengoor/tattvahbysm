@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import Arch from '../components/Arch.astro';
+import Grid from '../components/Grid.astro';
+import mark from '../assets/ornament/mark.svg?url';
+import name from '../assets/ornament/name.svg?url';
+import mandala from '../assets/ornament/mandala.svg?url';
+import { allPieces, home, link, photo } from '../lib';
+const pieces = (await allPieces()).filter((p) => p.data.home);
+const first = pieces[0];
+const craft = photo(home.craft_photo);
+---
+<Page on="home" description={home.welcome}>
+  <section class="hero"><div class="in">
+    <div class="say">
+      <h1 class="sign"><img class="m" src={mark} alt="" width="296" height="326" /><img src={name} alt="Tattvah by SM" width="948" height="216" /></h1>
+      <div class="div"></div><p>{home.welcome}</p>
+      <div class="row"><a class="btn full" href={link('/catalog/')}>See the catalog</a><a class="link" href={link('/contact/')}>Reach out for custom orders</a></div>
+    </div>
+    {first && <div class="show"><Arch src={first.data.photo} alt={first.data.name} first /></div>}
+  </div></section>
+  <div class="zari"></div>
+  <section class="born"><div class="div"></div><h2>{home.statement}</h2></section>
+  <Grid pieces={pieces} />
+  {home.closer.length > 0 && <section class="closer">
+    <div class="hd"><h2>{home.closer_title}</h2><div class="div"></div></div>
+    {home.closer.map((c) => { const img = photo(c.photo); return img && <figure><Image src={img} alt={c.describe} widths={[400, 800]} sizes="(max-width:620px) 90vw, 40vw" /><figcaption>{c.caption}</figcaption></figure>; })}
+  </section>}
+  <section class="atelier">
+    {craft && <Image src={craft} alt={home.craft_describe} widths={[700, 1100, 1600]} sizes="(max-width:860px) 100vw, 58vw" />}
+    <div class="weave"><h2>{home.craft_title}</h2><div class="div"></div><p>{home.craft_text}</p><a class="btn" href={link('/contact/')}>Reach out for custom orders</a></div>
+  </section>
+  <section class="belief"><img class="halo" src={mandala} alt="" loading="lazy" width="1000" height="1000" /><h2>{home.belief}</h2></section>
+</Page>

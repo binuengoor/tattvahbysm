@@ -1,0 +1,10 @@
+name: "Denim and Kasavu Panel Gown"
+photo: "/src/assets/pieces/denim-kasavu-gown.webp"
+for: "Women"
+availability: "Made to order"
+description: "An innovative blend of contemporary edge and timeless heritage, this unique panel gown pairs structural denim with the classic elegance of traditional Kerala Kasavu."
+details: ["Contrasting panels of rich indigo denim and cream-and-gold Kasavu cotton create a striking visual narrative", "A tailored contemporary bodice flows into a beautifully draped, full-length paneled skirt", "Designed for modern celebrations, offering a distinctive fusion silhouette that stands out with effortless grace"]
+closeups: ["/src/assets/pieces/denim-kasavu-gown-detail-1.webp", "/src/assets/pieces/denim-kasavu-gown-detail-2.webp"]
+home: true
+hidden: false
+order: 30

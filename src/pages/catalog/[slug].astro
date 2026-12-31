@@ -1,0 +1,29 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Arch from '../../components/Arch.astro';
+import { allPieces, link, photo, settings } from '../../lib';
+export async function getStaticPaths() {
+  const all = await allPieces();
+  return all.map((p, i) => ({ params: { slug: p.id }, props: { piece: p, next: all.length > 1 ? all[(i + 1) % all.length] : undefined } }));
+}
+const { piece, next } = Astro.props;
+const d = piece.data;
+const main = photo(d.photo);
+const share = main && (await getImage({ src: main, width: 900, format: 'jpg' })).src;
+const closeups = d.closeups.map(photo).filter((x) => x !== undefined);
+const lines = d.description.split('\n').filter((x) => x.trim());
+---
+<Page on="catalog" title={d.name} description={lines.join(' ').slice(0, 300) || settings.footer} image={share}>
+  <section class="one">
+    <div class="weave"><div class="stage"><Arch src={d.photo} alt={d.name} first /></div></div>
+    <div class="about"><h1>{d.name}</h1><div class="div"></div>
+      {lines.map((x) => <p>{x}</p>)}
+      {d.details.length > 0 && <ul>{d.details.map((x) => <li>{x}</li>)}</ul>}
+      <div class="avail"><strong>{d.availability}</strong><p>{d.availability === 'Coming soon' ? 'Reach out to hear when it is ready.' : settings.orders_line}</p>
+        <a class="btn full" href={link(`/contact/?piece=${piece.id}`)}>Reach out about this piece</a></div>
+      {closeups.length > 0 && <div class="duo">{closeups.map((img) => <Image src={img} alt={`Detail of the ${d.name}`} widths={[300, 600]} sizes="(max-width:860px) 44vw, 22vw" />)}</div>}
+    </div>
+  </section>
+  {next && <a class="next weave" href={link(`/catalog/${next.id}/`)}><span>Next</span><h2>{next.data.name}</h2></a>}
+</Page>

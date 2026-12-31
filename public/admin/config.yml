@@ -1,0 +1,95 @@
+# The editor at /admin/. Saving there writes to this repository, and the site publishes itself in a minute or two.
+# Sign in with a GitHub access token that can write to this repository only (see README).
+backend:
+  name: github
+  repo: binuengoor/tattvahbysm
+  branch: main
+  auth_methods: [token]
+
+site_url: https://binuengoor.github.io/tattvahbysm/
+display_url: https://binuengoor.github.io/tattvahbysm/
+app_title: Tattvah editor
+logo:
+  src: ../favicon.svg
+
+media_folder: /src/assets/pieces
+public_folder: /src/assets/pieces
+# Phone photos are shrunk before they are saved.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image: { format: webp, quality: 88, width: 2000, height: 3000 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  maxlength: 70
+
+collections:
+  - name: pieces
+    label: Pieces
+    label_singular: Piece
+    icon: styler
+    folder: /src/content/pieces
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: name
+    slug: "{{name}}"
+    preview_path: "catalog/{{slug}}/"
+    summary: "{{name}}"
+    thumbnail: photo
+    sortable_fields: { fields: [order, name], default: { field: order, direction: ascending } }
+    fields:
+      - { name: name, label: Name, widget: string }
+      - { name: photo, label: Photo, widget: image, hint: "One upright photo of the whole outfit, with some space above the head. The gold arch is added for you." }
+      - { name: for, label: For, widget: select, options: [Women, Men, Children], default: Women }
+      - { name: availability, label: Availability, widget: select, options: [Made to order, Coming soon, Private commission], default: Made to order }
+      - { name: description, label: Description, widget: text, required: false, hint: "Start a new line for a new paragraph." }
+      - { name: details, label: Details, label_singular: detail, widget: list, required: false, field: { name: detail, label: Detail, widget: string }, hint: "Short points about fabric, embroidery or cut." }
+      - { name: closeups, label: Close-up photos, label_singular: close-up, widget: list, required: false, field: { name: photo, label: Photo, widget: image }, hint: "Two or four look best." }
+      - { name: home, label: Show on the front page, widget: boolean, default: true, required: false }
+      - { name: hidden, label: Hide from the website, widget: boolean, default: false, required: false }
+      - { name: order, label: Position, widget: number, value_type: int, default: 50, required: false, hint: "Smaller numbers come first. The first piece is also the large picture on the front page." }
+
+  - name: site
+    label: Site text
+    icon: edit_note
+    files:
+      - name: home
+        label: Front page
+        file: /src/content/site/home.json
+        media_folder: /src/assets/site
+        public_folder: /src/assets/site
+        fields:
+          - { name: welcome, label: Welcome line, widget: text }
+          - { name: statement, label: Statement under the picture, widget: text }
+          - { name: closer_title, label: Close-ups title, widget: string }
+          - name: closer
+            label: Close-ups
+            label_singular: close-up
+            widget: list
+            required: false
+            max: 3
+            summary: "{{fields.caption}}"
+            fields:
+              - { name: photo, label: Photo, widget: image }
+              - { name: describe, label: What the photo shows, widget: string, hint: "Read aloud to visitors who cannot see the photo." }
+              - { name: caption, label: Caption, widget: string }
+          - { name: craft_title, label: Craft title, widget: string }
+          - { name: craft_text, label: Craft text, widget: text }
+          - { name: craft_photo, label: Craft photo, widget: image }
+          - { name: craft_describe, label: What the craft photo shows, widget: string }
+          - { name: belief, label: Belief, widget: text }
+      - name: settings
+        label: Contact and footer
+        file: /src/content/site/settings.json
+        fields:
+          - { name: email, label: Email, widget: string, type: email }
+          - { name: whatsapp, label: WhatsApp number, widget: string, required: false, hint: "With country code, for example +91 98765 43210. Leave empty to hide it." }
+          - { name: instagram, label: Instagram name, widget: string, required: false, hint: "Leave empty to hide it." }
+          - { name: orders_line, label: Custom orders line, widget: string }
+          - { name: contact_text, label: Contact page text, widget: text }
+          - { name: footer, label: Footer text, widget: text }

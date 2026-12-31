@@ -1,0 +1,27 @@
+{
+  "welcome": "Discover modern Indian elegance reimagined: every silhouette a luminous tribute to heritage, artistry, and refined craftsmanship.",
+  "statement": "Born from a devotion to artisanal mastery, we curate contemporary Indian couture that honors tradition while embracing a modern, editorial spirit.",
+  "closer_title": "Look closer",
+  "closer": [
+    {
+      "photo": "/src/assets/pieces/butterfly-pea-bloom-detail-2.webp",
+      "describe": "Purple flowers embroidered on a sheer gold skirt",
+      "caption": "Butterfly pea flowers scattered along the train of the skirt."
+    },
+    {
+      "photo": "/src/assets/pieces/onam-kurta-detail-2.webp",
+      "describe": "Three flower-topped figures at the hem of an ivory kurta",
+      "caption": "Onam figures, crowned with flowers, at the hem of the kurta."
+    },
+    {
+      "photo": "/src/assets/pieces/denim-kasavu-gown-detail-2.webp",
+      "describe": "Cream and gold chevrons set into denim",
+      "caption": "Kasavu turned into chevrons at the side of the gown."
+    }
+  ],
+  "craft_title": "Crafted for luminosity",
+  "craft_text": "Each limited-edition garment is hand-finished in luxurious fabrics, blending time-honored techniques with an elevated contemporary aesthetic.",
+  "craft_photo": "/src/assets/site/atelier.webp",
+  "craft_describe": "Cream kurta with purple embroidery beside emerald silk, thread and gold scissors",
+  "belief": "We believe true luxury lies in the harmony of heritage and innovation, where every detail is refined and every garment tells a story."
+}
