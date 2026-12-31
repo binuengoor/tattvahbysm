@@ -1,105 +1,100 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tattvah website mock-up</title>
-<meta name="claude:search" content="Clickable mock-up of a fashion label's portfolio website: home, collection, piece pages, a custom order enquiry, and the editor screen used to add a new piece. Garments stand on deep emerald, madder and turmeric grounds with gold kasavu borders. A lookbook or catalogue site with no prices or cart.">
+<meta name="claude:search" content="Clickable mock-up of a fashion label's portfolio website: home, catalog, piece pages, contact, and the editor screen used to add a new piece. Soft pastel grounds with white tone-on-tone brocade, fine gold arches around each picture and a slim gold border. A lookbook or catalogue site with no prices or cart.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Forum&family=Noto+Serif+Malayalam:wght@400&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Forum&family=Pinyon+Script&display=swap">
 <style>
-/* Dyes: every piece picks one as its ground. Red is reserved for the two dots of the visarga. */
-:root{color-scheme:light;--kora:#faf6ec;--ink:#231a12;--soft:#6a5b49;--zari:#b88a35;--zari-lit:#dcb765;--dot:#d3122a;
---emerald:#0b3d2e;--madder:#5a1631;--turmeric:#d3a13c;--pea:#2b1b62;--indigo:#17365c;--sand:#e6d8bd;
---show:Forum,"Times New Roman",serif;--text:"Alegreya Sans","Gill Sans",sans-serif;--gap:max(5vw,18px)}
+/* Pastels taken from the garments. Ornament is fine, gold or white, and stays at the edges. Red is only for the two dots in the name. */
+:root{color-scheme:light;--ivory:#fbf8f2;--ink:#3a3040;--soft:#6d6270;--zari:#b08a48;--gilt:#866226;--dot:#cf2436;
+--lilac:#e2dcec;--blush:#f1dfdc;--powder:#d9e3ea;--sage:#dbe4d8;
+--show:Forum,"Times New Roman",serif;--text:"Alegreya Sans","Gill Sans",sans-serif;--gap:max(6vw,20px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--kora);color:var(--ink);font:18px/1.55 var(--text);overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);font:18px/1.6 var(--text);overflow-x:clip}
 img{display:block;max-width:100%}a{color:inherit}
-h1,h2,h3{font:400 clamp(34px,4.4vw,60px)/1.06 var(--show);margin:0;text-wrap:balance}
-h3{font-size:clamp(25px,2.2vw,32px)}p{margin:0;max-width:60ch;text-wrap:pretty}
-:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
-[data-g]{background:var(--g);color:var(--t)}
-[data-g=emerald]{--g:var(--emerald);--t:#f6edd8;--z:var(--zari-lit)}[data-g=madder]{--g:var(--madder);--t:#f8e9dc;--z:var(--zari-lit)}
-[data-g=turmeric]{--g:var(--turmeric);--t:#1d2438;--z:#1d2438}[data-g=pea]{--g:var(--pea);--t:#f1eaf6;--z:var(--zari-lit)}
-[data-g=indigo]{--g:var(--indigo);--t:#f3ecdc;--z:var(--zari-lit)}[data-g=sand]{--g:var(--sand);--t:var(--ink);--z:#8a6420}
+h1,h2,h3{font:400 clamp(32px,3.6vw,50px)/1.14 var(--show);margin:0;text-wrap:balance}
+h3{font-size:clamp(23px,1.9vw,28px)}p{margin:0;max-width:58ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+[data-g]{--v:70% 60%;position:relative;background:var(--g);isolation:isolate}
+[data-g=lilac]{--g:var(--lilac)}[data-g=blush]{--g:var(--blush)}[data-g=powder]{--g:var(--powder)}[data-g=sage]{--g:var(--sage)}
+/* white brocade, fading out towards the middle where the words and pictures are */
+.weave::before{content:"";position:absolute;inset:0;z-index:-1;background:center/118px auto;-webkit-mask:radial-gradient(ellipse var(--v) at 50% 50%,transparent 45%,#000 100%);mask:radial-gradient(ellipse var(--v) at 50% 50%,transparent 45%,#000 100%)}
+.weave[data-g=lilac]::before{background-image:url(img/ground-lilac.svg)}.weave[data-g=blush]::before{background-image:url(img/ground-blush.svg)}.weave[data-g=powder]::before{background-image:url(img/ground-powder.svg)}.weave[data-g=sage]::before{background-image:url(img/ground-sage.svg)}
+.arch{position:relative;aspect-ratio:600/1036;margin:0 auto}.arch>*{position:absolute;inset:0;width:100%;height:100%}
+.arch .win{-webkit-mask:url(img/arch-mask.svg) 0 0/100% 100%;mask:url(img/arch-mask.svg) 0 0/100% 100%;overflow:hidden}
+.arch .win img{position:absolute;left:1%;top:8%;width:98%;height:89.4%;object-fit:cover;object-position:50% 100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transform-origin:50% 70%}
+a:hover>.arch .win img{transform:scale(1.03)}
+.div{width:200px;height:27px;background:url(img/divider.svg) center/contain no-repeat;margin:22px 0}
 /* mock-up switch, not part of the site */
 #mock{display:flex;gap:4px 18px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff;color:#333;font-size:15px;padding:0 16px;border-bottom:1px solid #ddd}
 #mock a{padding:9px 4px;text-decoration:none;border-bottom:2px solid transparent}#mock a.on{border-color:var(--dot);font-weight:700}
-/* the kasavu border: one broad gold band, then two fine lines */
-.kasavu{height:26px;background:linear-gradient(var(--zari-lit),var(--zari) 55%,#a57726) 0 0/100% 15px no-repeat,linear-gradient(var(--zari),var(--zari)) 0 19px/100% 2px no-repeat,linear-gradient(var(--zari),var(--zari)) 0 24px/100% 1px no-repeat,var(--kora)}
-.kasavu.up{transform:scaleY(-1)}
+.zari{height:36px;background:url(img/border.svg) center bottom/94px 36px repeat-x}.zari.up{transform:scaleY(-1)}
 /* header */
-header{display:flex;align-items:center;justify-content:space-between;gap:10px 28px;padding:16px var(--gap);flex-wrap:wrap}
-header nav{display:flex;gap:26px}header nav a,.link{text-decoration:none;padding:9px 0;background:linear-gradient(currentColor,currentColor) 0 78%/0 1px no-repeat;transition:background-size .35s}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px 28px;padding:18px var(--gap);flex-wrap:wrap}
+header nav{display:flex;gap:30px}header nav a,.link{text-decoration:none;padding:9px 0;background:linear-gradient(var(--zari),var(--zari)) 0 80%/0 1px no-repeat;transition:background-size .35s}
 header nav a:hover,header nav a.on,.link{background-size:100% 1px}.link:hover{background-size:0 1px}
-.word{font-family:var(--show);display:inline-flex;align-items:center;text-decoration:none;line-height:1;letter-spacing:.2em;color:var(--z,var(--zari))}
-.word i{display:inline-grid;gap:.2em;margin-left:-.02em}.word i::before,.word i::after{content:"";width:.17em;height:.17em;border-radius:50%;background:var(--dot)}
-header .word{font-size:25px;gap:.1em}header svg{height:42px;width:auto;margin-right:12px}
-.leaf{fill:var(--z,var(--zari))}.dots{fill:var(--dot)}
+.word{font-family:var(--show);display:inline-flex;align-items:center;text-decoration:none;line-height:1;letter-spacing:.2em;color:var(--gilt);gap:.1em}
+.word i{display:inline-grid;gap:.2em}.word i::before,.word i::after{content:"";width:.13em;height:.13em;border-radius:50%;background:var(--dot)}
+header .word{font-size:22px}header svg{height:38px;width:auto;margin-right:12px}.leaf{fill:var(--zari)}.dots{fill:var(--dot)}
 /* hero */
-.hero{position:relative;overflow:hidden;min-height:min(calc(100svh - 45px),900px);display:flex;flex-direction:column}
-.hero .say{position:relative;z-index:2;padding:0 var(--gap) 76px;margin-top:auto;width:min(58%,760px)}
-.hero h1{line-height:1}.sign{display:inline-block}.hero h1 .word{font-size:clamp(50px,12.4vw,196px);letter-spacing:.07em;gap:.07em}.hero h1 .word i{gap:.17em}.hero h1 .word i::before,.hero h1 .word i::after{width:.115em;height:.115em}
-.by{display:block;font-size:clamp(20px,2.4vw,34px);text-align:right;margin:.15em 0 0;color:var(--z);font-family:var(--show)}.by em{font:400 1.5em/0 "Pinyon Script",cursive;margin-right:.15em}
-.hero p{font-size:clamp(19px,1.7vw,23px);margin:clamp(26px,4vh,52px) 0 26px;max-width:34ch}
-.hero>img{position:absolute;right:0;bottom:12px;height:calc(100% - 100px);z-index:3;max-width:none;pointer-events:none}
-.hero .kasavu{position:absolute;left:0;right:0;bottom:0;z-index:1;background-color:var(--emerald)}
-.btn{display:inline-block;font:500 18px/1.2 var(--text);padding:14px 24px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
-.btn:hover,.btn.full{background:var(--z,var(--ink));color:var(--g,var(--kora));border-color:var(--z,var(--ink))}.btn.full:hover{background:none;color:inherit;border-color:currentColor}
-.row{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center}
-/* statement */
-.state{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:30px 7vw;align-items:center;padding:clamp(70px,10vw,150px) var(--gap)}
-.vis{display:flex;align-items:center;gap:clamp(18px,3vw,44px);font:400 clamp(74px,11vw,168px)/1.25 "Noto Serif Malayalam",serif;color:var(--zari)}
-.vis i{display:grid;gap:.2em}.vis i::before,.vis i::after{content:"";width:.17em;height:.17em;border-radius:50%;background:var(--dot)}
-.state p+p{margin-top:16px;color:var(--soft)}.state h2{margin-bottom:22px}
+.hero{overflow:hidden}.hero>.in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding:0 var(--gap) 34px}
+.hero .say{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:40px}
+.sign .word{font-size:clamp(46px,7.4vw,116px);letter-spacing:.1em}.by{display:block;font:400 clamp(18px,1.8vw,27px)/1 var(--show);text-align:right;color:var(--gilt);margin-top:.3em}.by em{font:400 1.5em/0 "Pinyon Script",cursive;margin-right:.15em}
+.hero p{font-size:clamp(19px,1.5vw,22px);max-width:36ch;margin-bottom:30px}
+.hero .show{position:relative;display:grid;place-items:center}.hero .halo{position:absolute;width:124%;max-width:none;left:-12%;top:50%;transform:translateY(-50%);z-index:-1;opacity:.55}
+.hero .arch{height:clamp(560px,calc(100svh - 172px),860px);width:auto}
+.btn{display:inline-block;font:500 18px/1.2 var(--text);padding:14px 26px;border:1px solid var(--zari);outline:1px solid transparent;outline-offset:3px;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;transition:.25s}
+.btn.full{background:var(--ink);border-color:var(--ink);color:#fff}.btn:hover{outline-color:var(--zari)}
+.row{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;justify-content:center}
+/* his own ivory and gold artwork */
+.art{background:linear-gradient(#fbf8f266,#fbf8f266),#f7eed9 url(img/ivory-art.webp) center/cover;min-height:clamp(480px,50vw,820px);display:grid;place-content:center;justify-items:center;text-align:center;padding:60px var(--gap)}.art h2{max-width:21em;font-size:clamp(26px,2.7vw,40px);line-height:1.3}
 /* pieces */
 .pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.piece{position:relative;display:flex;flex-direction:column;text-decoration:none;overflow:hidden;min-height:clamp(560px,56vw,900px)}
-.piece .fig{flex:1;position:relative;margin-top:34px}.piece .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
-.piece .fig img.train{object-position:100% 100%}.piece .fig.photo{margin-top:0}.piece .fig.photo img{object-fit:cover;object-position:50% 20%}
-.piece:hover .fig img{transform:scale(1.035)}
-.cap{padding:24px clamp(18px,2.2vw,34px) 28px;position:relative;z-index:1;background:var(--g)}.cap h3{min-height:2.12em;display:flex;align-items:flex-end}.cap p{opacity:.85;margin-top:7px;font-size:17px}
-.own{justify-content:center;gap:22px;padding:50px clamp(24px,4vw,64px);align-items:flex-start;display:flex;flex-direction:column;min-height:360px}
-.top{padding:clamp(40px,6vw,90px) var(--gap) clamp(34px,4vw,60px);display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap}.top p{color:var(--soft);max-width:44ch}
-.chips{display:flex;gap:4px 22px;flex-wrap:wrap}.chips button{font:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;color:var(--soft);cursor:pointer}.chips .on{color:var(--ink);border-color:var(--zari)}
+.piece{--v:62% 60%;display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;padding:clamp(26px,3vw,48px) clamp(18px,3vw,50px) 38px}
+.piece .arch{width:min(100%,400px)}.piece .div{margin:20px 0 14px;width:170px}.piece h3{max-width:15em;min-height:2.28em;display:grid;place-items:center}.piece p{color:var(--soft);margin-top:8px;font-size:17px}
+.own{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:70px var(--gap)}.own .btn{margin-top:22px}
+.top{padding:clamp(40px,5vw,76px) var(--gap) clamp(30px,4vw,50px);display:flex;flex-direction:column;align-items:center;text-align:center}.top p{color:var(--soft)}
+.chips{display:flex;gap:4px 28px;margin-top:22px}.chips button{font:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:10px 0;color:var(--soft);cursor:pointer}.chips .on{color:var(--ink);border-color:var(--zari)}
 /* closer */
-.closer{padding:clamp(70px,9vw,140px) var(--gap);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,3vw,44px);align-items:end}
-figure{margin:0}figcaption{padding-top:12px;color:var(--soft);max-width:38ch;line-height:1.4}figure img{width:100%;object-fit:cover}
-.closer figure:nth-of-type(1){grid-column:1/6}.closer figure:nth-of-type(2){grid-column:6/10}.closer figure:nth-of-type(3){grid-column:10/13}.closer h2{grid-column:1/-1}
+.closer{padding:clamp(64px,8vw,130px) var(--gap);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(26px,4vw,60px);align-items:end}
+figure{margin:0}figcaption{padding-top:20px;color:var(--soft);max-width:36ch;line-height:1.45}figure img,.duo img{width:100%;object-fit:cover;border:1px solid var(--zari);padding:9px}
+.closer figure:nth-of-type(1){grid-column:1/6}.closer figure:nth-of-type(2){grid-column:6/10}.closer figure:nth-of-type(3){grid-column:10/13}.closer .hd{grid-column:1/-1}.closer .div{margin:14px 0 0 -10px}.about .div,.atelier .div,.ask .div{margin-left:-10px}
 /* atelier */
-.atelier{position:relative;background:#c9ab80;color:#231a12;display:grid;align-items:center;min-height:clamp(560px,52vw,900px);overflow:hidden}
-.atelier>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 50%}
-.atelier>div{position:relative;margin-left:58%;padding:50px var(--gap) 50px 0}
-.steps{list-style:none;margin:28px 0 30px;padding:0;max-width:48ch}.steps li{padding:15px 0;border-top:1px solid #8a6635}.steps b{font:400 24px/1.2 var(--show);display:block;margin-bottom:3px}
+.atelier{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}.atelier>img{width:100%;height:100%;min-height:440px;max-height:700px;object-fit:cover;object-position:36% 50%}
+.atelier>div{--v:80% 70%;padding:60px clamp(24px,5vw,80px);display:flex;flex-direction:column;align-items:flex-start}.atelier p{margin-bottom:28px}
+.belief{overflow:hidden;position:relative;isolation:isolate;text-align:center;padding:clamp(90px,11vw,170px) var(--gap);display:grid;justify-items:center}.belief h2{max-width:20em;line-height:1.28}.belief .halo{position:absolute;width:min(1000px,150vw);max-width:none;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.38;z-index:-1}
 /* piece page */
-.one{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr)}
-.stage{position:sticky;top:0;height:clamp(520px,calc(100svh - 138px),960px);overflow:hidden}.stage img{position:absolute;bottom:0;left:0;width:100%;height:calc(100% - 28px);object-fit:contain;object-position:50% 100%}.stage img.train{object-position:100% 100%}.stage.photo img{height:100%;object-fit:cover;object-position:50% 20%}
-.about{padding:clamp(40px,6vw,100px) var(--gap) clamp(40px,6vw,90px) clamp(24px,5vw,90px)}.about h1{margin-bottom:20px}
-.about ul{margin:26px 0;padding:0;list-style:none}.about li{border-top:1px solid #dccca9;padding:12px 0}.about li:last-child{border-bottom:1px solid #dccca9}
-.avail{margin:30px 0 40px}.avail p{margin:4px 0 20px;color:var(--soft)}.avail strong{font:400 25px/1.2 var(--show)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.duo img{aspect-ratio:4/5}
-.next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(34px,4vw,60px) var(--gap);text-decoration:none;flex-wrap:wrap}
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage{position:sticky;top:0;padding:26px 20px;display:grid;place-items:center}.stage .arch{height:clamp(520px,calc(100svh - 200px),900px)}
+.about{padding:clamp(40px,5vw,84px) var(--gap) clamp(40px,6vw,90px) clamp(24px,5vw,90px)}.about p+p{margin-top:12px}
+.about ul{margin:26px 0;padding:0;list-style:none}.about li{border-top:1px solid #e2d5bb;padding:12px 0}.about li:last-child{border-bottom:1px solid #e2d5bb}
+.avail{margin:32px 0 44px}.avail p{margin:4px 0 22px;color:var(--soft)}.avail strong{font:400 25px/1.2 var(--show)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}.duo img{aspect-ratio:4/5}
+.next{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:54px var(--gap);text-decoration:none}
 /* enquiry */
-.ask{padding:clamp(50px,7vw,110px) var(--gap);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px 8vw}.ask h1,.ask h2{margin-bottom:20px}
-.ask .mail{display:inline-block;font:400 clamp(23px,2.3vw,32px)/1.3 var(--show);margin-top:26px;color:var(--z);overflow-wrap:anywhere}
+.ask{padding:clamp(50px,7vw,110px) var(--gap);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px 8vw;--v:75% 70%}
+.ask .mail{display:inline-block;font:400 clamp(23px,2.3vw,32px)/1.3 var(--show);margin-top:26px;color:var(--gilt);overflow-wrap:anywhere}
 form.enq{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px}.wide{grid-column:1/-1}
-.enq label{display:block;font-size:16px;opacity:.95}.enq :is(input,select,textarea){display:block;width:100%;font:400 20px/1.4 var(--text);color:inherit;background:transparent;border:0;border-bottom:1px solid var(--z);padding:8px 0;border-radius:0;min-height:46px}.enq option{color:#222}
-.enq textarea{min-height:96px;resize:vertical}pre{white-space:pre-wrap;font:17px/1.5 var(--text);border:1px solid var(--z);padding:18px;margin:0 0 16px}
-footer{padding:44px var(--gap) 38px;display:flex;justify-content:space-between;gap:26px 50px;flex-wrap:wrap;align-items:end}footer .word{font-size:34px;gap:.1em}footer p{opacity:.85;font-size:16px;margin-top:12px}footer nav{display:flex;gap:4px 26px;flex-wrap:wrap}footer nav a{padding:8px 0}
+.enq label{display:block;font-size:16px;opacity:.95}.enq :is(input,select,textarea){display:block;width:100%;font:400 20px/1.4 var(--text);color:inherit;background:transparent;border:0;border-bottom:1px solid var(--zari);padding:8px 0;border-radius:0;min-height:46px}.enq option{color:#222}
+.enq textarea{min-height:96px;resize:vertical}pre{white-space:pre-wrap;font:17px/1.5 var(--text);border:1px solid var(--zari);padding:18px;margin:0 0 16px}
+footer{padding:48px var(--gap) 42px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}footer .word{font-size:30px}footer nav{display:flex;gap:4px 30px;flex-wrap:wrap;justify-content:center}footer p{color:var(--soft);font-size:17px}
 /* editor */
 .studio{background:#f3f3f1;color:#222;font-size:16px;display:grid;grid-template-columns:210px minmax(0,1fr) minmax(280px,390px);min-height:calc(100svh - 45px)}
 .studio aside{background:#fff;border-right:1px solid #ddd;padding:20px 12px}.studio aside b{display:block;padding:0 10px 6px;margin-top:20px}.studio aside b:first-child{margin-top:0}
-.studio aside button{display:block;width:100%;text-align:left;font:inherit;border:0;background:none;padding:9px 10px;border-radius:6px;cursor:pointer;line-height:1.25}.studio aside button.on{background:#e4efe9;font-weight:700}
+.studio aside button{display:block;width:100%;text-align:left;font:inherit;border:0;background:none;padding:9px 10px;border-radius:6px;cursor:pointer;line-height:1.25}.studio aside button.on{background:#ebe6f1;font-weight:700}
 .edit{padding:22px clamp(16px,3vw,40px) 60px}.edit .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.edit h1{font:700 23px/1.2 var(--text)}
 .edit label,.edit .f>span{display:block;font-weight:700;margin-bottom:5px}.f{margin-bottom:18px}.f small{display:block;color:#666;font-size:15px;margin-top:4px}
 .edit :is(input[type=text],textarea,select){width:100%;font:16px/1.45 var(--text);padding:10px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#222;min-height:44px}
-.edit textarea{min-height:88px;resize:vertical}.pub{font:700 16px var(--text);background:var(--emerald);color:#fff;border:0;border-radius:6px;padding:13px 22px;cursor:pointer}
+.edit textarea{min-height:88px;resize:vertical}.pub{font:700 16px var(--text);background:#3a3040;color:#fff;border:0;border-radius:6px;padding:13px 22px;cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #aaa;cursor:pointer;background:var(--g)}.sw .on{box-shadow:0 0 0 3px #222}
 .drop{display:flex;gap:16px;align-items:center;border:1px dashed #999;border-radius:6px;padding:12px;background:#fff}.drop img{width:64px;height:80px;object-fit:cover}.drop input{font:inherit;max-width:100%}
-.prev{background:#e6e6e3;padding:22px}.prev>b{display:block;margin-bottom:10px}.prev .piece{min-height:570px;pointer-events:none}.prev h3{font-size:26px}
-.ok{background:#e4efe9;padding:12px 14px;border-radius:6px;margin-bottom:18px}
+.prev{background:#e6e6e3;padding:22px}.prev>b{display:block;margin-bottom:10px}.prev .piece{pointer-events:none}.prev h3{font-size:26px}
+.ok{background:#ebe6f1;padding:12px 14px;border-radius:6px;margin-bottom:18px}
 @media(max-width:1060px){.studio{grid-template-columns:170px minmax(0,1fr)}.prev{grid-column:1/-1}.prev .piece{max-width:400px}}
-@media(max-width:860px){.pieces{grid-template-columns:1fr 1fr}.one{grid-template-columns:1fr}.stage{position:relative;height:min(125vw,820px)}.about{padding-left:var(--gap)}
-.atelier{display:block}.atelier>img{position:static;height:66vw;object-position:0 50%}.atelier>div{margin:0;padding:34px var(--gap) 50px}.closer figure:nth-of-type(1){grid-column:1/8}.closer figure:nth-of-type(2){grid-column:8/13}.closer figure:nth-of-type(3){grid-column:4/11}.ask{grid-template-columns:1fr}}
-@media(max-width:620px){body{font-size:17px}header{justify-content:center;padding-top:14px}header nav{gap:22px}.pieces{grid-template-columns:1fr}.pieces>*{grid-column:auto!important}.piece{min-height:138vw}.cap h3{min-height:0}
-.hero{min-height:0}.hero .say{width:auto;margin:0;padding:22px var(--gap) 0}.hero h1 .word{font-size:15.2vw}.by{font-size:21px}.hero p{margin:18px 0 20px}.hero>img{position:relative;height:auto;width:88%;margin:14px 0 0 auto;bottom:-2px;right:0}
-.state{grid-template-columns:1fr}.closer figure:nth-of-type(n){grid-column:1/-1}.closer figure:nth-of-type(2){grid-column:3/-1}.closer figure:nth-of-type(3){grid-column:1/10}form.enq,.two{grid-template-columns:1fr}.studio{display:block}.studio aside{border:0;border-bottom:1px solid #ddd}}
+@media(max-width:860px){.pieces{grid-template-columns:1fr 1fr}.one,.atelier,.ask{grid-template-columns:1fr}.stage{position:relative}.stage .arch{height:auto;width:min(84vw,440px)}.about{padding-left:var(--gap)}.atelier>img{min-height:0;height:64vw}
+.closer figure:nth-of-type(1){grid-column:1/8}.closer figure:nth-of-type(2){grid-column:8/13}.closer figure:nth-of-type(3){grid-column:4/11}}
+@media(max-width:700px){.hero>.in{grid-template-columns:1fr;gap:0}.hero .say{padding:16px 0 26px}.hero .arch{height:auto;width:min(82vw,420px)}.sign .word{font-size:14vw}.art{background-size:auto,auto 100%;min-height:520px;background-position:50% 50%;padding-inline:15vw}}
+@media(max-width:620px){body{font-size:17px}header{justify-content:center}.pieces{grid-template-columns:1fr}.pieces>*{grid-column:auto!important}.piece .arch{width:min(76vw,400px)}
+.closer figure:nth-of-type(n){grid-column:1/-1}.closer figure:nth-of-type(2){grid-column:3/-1}.closer figure:nth-of-type(3){grid-column:1/10}form.enq,.two{grid-template-columns:1fr}.studio{display:block}.studio aside{border:0;border-bottom:1px solid #ddd}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="mock"><span>Mock-up:</span><a href="#home" data-m="site">The website</a><a href="#studio" data-m="studio">Adding a piece</a></div>
@@ -109,43 +104,45 @@ footer{padding:44px var(--gap) 38px;display:flex;justify-content:space-between;g
 const MAIL='tattvahbysm@gmail.com';
 // One record per piece. The real site keeps each as a small file the editor writes.
 let pieces=[
-{id:'butterfly-pea-bloom',name:'Butterfly Pea Bloom skirt and blouse',who:'Women',ground:'emerald',status:'Made to order',img:'img/pea.webp',train:1,line:'A high-low kasavu skirt in butterfly pea blossom.',
- text:'Butterfly pea blooms in royal purple climb a many-layered kasavu skirt with a dramatic high-low train. The high-neck blouse carries the same flowers onto puffed kasavu sleeves.',
- list:['Layered kasavu skirt with a sweeping train','High-neck blouse in royal purple','Puffed kasavu sleeves with floral embroidery','Gold borders at hem, waist and cuff'],more:['img/d-pea.webp','img/d-pea2.webp']},
-{id:'onam-kurta',name:'Onam festive kurta',who:'Men',ground:'madder',status:'Made to order',img:'img/kurta.webp',line:'Ivory on ivory, with Onam flowers at the hem.',
- text:'An ivory kurta for the festival morning. Fine tucks fan out from a band collar, a small motif repeats across the cloth, and three flower-topped figures stand at the hem.',
- list:['Ivory cloth with a small all-over motif','Fan of fine tucks at the chest','Band collar and short sleeves','Onam figures and flowers at the side hem'],more:['img/d-kurta2.webp','img/d-kurta.webp']},
-{id:'denim-kasavu-gown',name:'Denim and kasavu panel gown',who:'Women',ground:'turmeric',status:'Made to order',img:'img/gown.webp',line:'Indigo denim, cut with ribbons of gold.',
- text:'Structured indigo denim meets the cream and gold of Kerala kasavu. A tailored bodice falls into a full-length panelled skirt that opens in chevrons of kasavu at each side.',
- list:['Panels of indigo denim and cream-and-gold kasavu','Fitted bodice with a keyhole neck','Full-length skirt with chevron side panels'],more:['img/d-gown.webp','img/d-gown2.webp']}];
-const blank={id:'',name:'Embroidered blossom kurta',who:'Men',ground:'pea',status:'Made to order',img:'img/kurta-embroidered.webp',photo:1,line:'Purple blossom on a cream brocade ground.',text:'A full-length cream kurta with purple blossom at the shoulder and hem, finished with emerald and gold at the collar and cuffs.',list:['Embroidered blossom at shoulder and hem','Emerald and gold collar and cuffs'],more:[]};
+{id:'butterfly-pea-bloom',name:'Butterfly Pea Bloom Kasavu Skirt & Blouse Set',who:'Women',ground:'lilac',status:'Made to order',img:'img/pea.webp',
+ text:'A sophisticated blend of heritage and modernity.\nButterfly pea blooms in royal purple adorn a multi layered Kasavu skirt with a dramatic high low train, paired with a high neck blouse featuring puff Kasavu sleeves with floral embroidery and golden borders.',list:[],more:['img/d-pea.webp','img/d-pea2.webp']},
+{id:'onam-kurta',name:"Onam Festive Men's Kurta",who:'Men',ground:'blush',status:'Made to order',img:'img/kurta.webp',
+ text:'Vivid emerald threads are handwoven into a timeless canvas, crowned by a gold zari border that glimmers with every gesture.',
+ list:['Crafted on traditional looms for a tactile, heirloom-quality drape','Opulent gold zari edging adds an unmistakable note of grandeur','Generous length offers endless styling possibilities—drape, wrap, or layer'],more:['img/d-kurta2.webp','img/d-kurta.webp']},
+{id:'denim-kasavu-gown',name:'Denim and Kasavu Panel Gown',who:'Women',ground:'powder',status:'Made to order',img:'img/gown.webp',
+ text:'An innovative blend of contemporary edge and timeless heritage, this unique panel gown pairs structural denim with the classic elegance of traditional Kerala Kasavu.',
+ list:['Contrasting panels of rich indigo denim and cream-and-gold Kasavu cotton create a striking visual narrative','A tailored contemporary bodice flows into a beautifully draped, full-length paneled skirt','Designed for modern celebrations, offering a distinctive fusion silhouette that stands out with effortless grace'],more:['img/d-gown.webp','img/d-gown2.webp']}];
+const blank={id:'',name:'Embroidered Blossom Kurta',who:'Men',ground:'sage',status:'Made to order',img:'img/kurta-embroidered.webp',text:'Sample text. The description you type here appears on the page of the piece.',list:['Each line here becomes one detail'],more:[]};
 let draft={...blank},saved='',filter='All',asked={};
 const app=document.getElementById('app'),$=s=>app.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mark='<svg viewBox="266 254 166 183" aria-hidden="true"><path class="leaf" d="M270 258H428V263H358V330C358 370 340 400 313 413C334 392 346 368 346 328V263H308C287 263 275 272 272 293H270ZM412 366C375 368 350 390 352 433C392 432 415 405 412 366Z"/><g class="dots"><circle cx="394" cy="299" r="8"/><circle cx="394" cy="334" r="8"/></g></svg>';
 const word='<span class="word" role="img" aria-label="Tattvah">TATTVA<i></i></span>';
-const head=(g,on)=>`<header ${g?`data-g="${g}"`:''}><a class="word" href="#home" aria-label="Tattvah by SM, home">${mark}${on=='h'?'':'TATTVA<i></i>'}</a><nav aria-label="Main"><a href="#collection" class="${on=='c'?'on':''}">Collection</a><a href="#custom" class="${on=='o'?'on':''}">Custom orders</a></nav></header>`;
-const foot=()=>`<div class="kasavu up"></div><footer data-g="emerald"><div>${word}<p>Each piece is currently available only as a custom order.</p></div><nav aria-label="Footer"><a class="link" href="#collection">Collection</a><a class="link" href="#custom">Custom orders</a><a class="link" href="mailto:${MAIL}">${MAIL}</a></nav></footer>`;
-const card=p=>`<a class="piece" data-g="${p.ground}" href="#piece-${p.id}"><div class="fig ${p.photo?'photo':''}"><img class="${p.train?'train':''}" src="${e(p.img)}" alt="${e(p.name)}"></div><div class="cap"><h3>${e(p.name)}</h3><p>${e(p.status)}</p></div></a>`;
-const grid=l=>{const r=l.length%3,s=r?3-r:3;return `<div class="pieces">${l.map(card).join('')}<div class="own" data-g="sand" style="grid-column:span ${s}"><h3>Have something else in mind?</h3><p>Bring a colour, a fabric or an occasion. A piece can begin from any of them.</p><a class="btn" href="#custom">Ask for a custom piece</a></div></div>`};
-const ask=(tag,sel)=>`<section class="ask" data-g="pea"><div><${tag}>Ask for a custom piece</${tag}><p>Everything here is currently available only as a custom order. Tell us which piece caught your eye, or describe your own, and we will reply by email.</p><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
-<form class="enq" id="enq"><label>Your name<input id="q-name" autocomplete="name" required value="${e(asked.name)}"></label><label>Your email<input id="q-mail" type="email" autocomplete="email" required value="${e(asked.mail)}"></label>
-<label>The piece<select id="q-piece"><option>Something new</option>${pieces.map(p=>`<option ${p.id==sel?'selected':''}>${e(p.name)}</option>`).join('')}</select></label><label>When you need it<input id="q-when" placeholder="" value="${e(asked.when)}"></label>
-<label class="wide">What you have in mind<textarea id="q-text">${e(asked.text)}</textarea></label><div class="wide"><button class="btn full">Write the email</button></div></form></section>`;
+const head=on=>`<header><a class="word" href="#home" aria-label="Tattvah by SM, home">${mark}${on=='h'?'':'TATTVA<i></i>'}</a><nav aria-label="Main">${[['home','Home','h'],['catalog','Catalog','c'],['contact','Contact','o']].map(([l,t,k])=>`<a href="#${l}" class="${on==k?'on':''}">${t}</a>`).join('')}</nav></header>`;
+const div='<div class="div"></div>',ONLY='Currently available only for custom orders.';
+const foot=()=>`<div class="zari up"></div><footer>${word}<p>Tattvah by SM exists for those who seek quiet grandeur and storied silhouettes—an invitation to drape yourself in the poetry of modern India.</p><nav aria-label="Footer"><a class="link" href="#catalog">Catalog</a><a class="link" href="#contact">Contact</a><a class="link" href="mailto:${MAIL}">${MAIL}</a></nav></footer>`;
+const arch=p=>`<div class="arch"><div class="win"><img src="${e(p.img)}" alt="${e(p.name)}"></div><img src="img/arch.svg" alt=""></div>`;
+const card=p=>`<a class="piece weave" data-g="${p.ground}" href="#piece-${p.id}">${arch(p)}${div}<h3>${e(p.name)||'Name of the piece'}</h3><p>${e(p.status)}</p></a>`;
+const grid=l=>{const r=l.length%3;return `<div class="pieces">${l.map(card).join('')}<div class="own" style="grid-column:span ${r?3-r:3}"><h3>${ONLY}</h3><p>Reach out to begin yours.</p><a class="btn" href="#contact">Reach out for custom orders</a></div></div>`};
+const ask=(tag,sel)=>`<section class="ask weave" data-g="lilac"><div><${tag}>Contact</${tag}>${div}<p>${ONLY} Tell us which piece caught your eye, or describe your own.</p><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
+<form class="enq" id="enq"><label>Name<input id="q-name" autocomplete="name" required value="${e(asked.name)}"></label><label>Email<input id="q-mail" type="email" autocomplete="email" required value="${e(asked.mail)}"></label>
+<label>Piece<select id="q-piece"><option>Something new</option>${pieces.map(p=>`<option ${p.id==sel?'selected':''}>${e(p.name)}</option>`).join('')}</select></label><label>Phone<input id="q-phone" type="tel" autocomplete="tel" value="${e(asked.phone)}"></label>
+<label class="wide">Comment<textarea id="q-text">${e(asked.text)}</textarea></label><div class="wide"><button class="btn full">Write the email</button></div></form></section>`;
 const views={
-home:()=>`<section class="hero" data-g="emerald">${head('emerald','h')}<div class="say"><h1 class="sign">${word}<span class="by"><em>by</em> SM</span></h1><p>Modern Indian dress, rooted in the ivory and gold of Kerala kasavu.</p><div class="row"><a class="btn full" href="#collection">See the collection</a><a class="link" href="#custom">Ask for a custom piece</a></div></div><img src="img/pea.webp" alt="Woman in a purple high-neck blouse and an ivory and gold kasavu skirt embroidered with butterfly pea flowers"><div class="kasavu"></div></section>
-<section class="state"><div class="vis" lang="ml" role="img" aria-label="Tattvah in Malayalam script">തത്ത്വ<i></i></div><div><h2>The two red dots are a breath</h2><p>They are the visarga, the soft breath that closes a word in Sanskrit and Malayalam. It finishes our name the way a border finishes a cloth.</p><p>That border is kasavu: a band of gold along plain ivory. It is where every piece here begins.</p></div></section>
-${grid(pieces)}
-<section class="closer"><h2>Look closer</h2><figure><img src="img/d-pea2.webp" alt="Purple flowers embroidered on a sheer gold skirt"><figcaption>Butterfly pea flowers scattered along the train of the skirt.</figcaption></figure><figure><img src="img/d-kurta.webp" alt="Three flower-topped figures at the hem of an ivory kurta"><figcaption>Onam figures, crowned with flowers, at the hem of the kurta.</figcaption></figure><figure><img src="img/d-gown2.webp" alt="Cream and gold chevrons set into denim"><figcaption>Kasavu turned into chevrons at the side of the gown.</figcaption></figure></section>
-<section class="atelier"><img src="img/atelier.webp" alt="Cream kurta with purple embroidery beside emerald silk, thread and gold scissors"><div><h2>How a custom order works</h2><ol class="steps"><li><b>Write to us</b>Choose a piece or describe your own, and tell us the date you need it.</li><li><b>Settle the details</b>We agree the fabric, colour, measurements and cost with you.</li><li><b>We make it</b>Your piece is cut, sewn and finished for you.</li></ol><a class="btn full" href="#custom">Start a custom order</a></div></section>${foot()}`,
-collection:()=>{const w=['All',...new Set(pieces.map(p=>p.who))];return head('','c')+`<div class="kasavu up"></div><section class="top"><div><h1>The collection</h1><p style="margin-top:14px">Each piece is currently available only as a custom order, made to your measurements.</p></div><div class="chips" role="group" aria-label="Show">${w.map(x=>`<button data-f="${e(x)}" class="${x==filter?'on':''}" aria-pressed="${x==filter}">${e(x)}</button>`).join('')}</div></section>${grid(pieces.filter(p=>filter=='All'||p.who==filter))}${foot()}`},
-piece:id=>{const i=Math.max(0,pieces.findIndex(p=>p.id==id)),p=pieces[i],n=pieces[(i+1)%pieces.length];return head('','c')+`<section class="one"><div data-g="${p.ground}"><div class="stage ${p.photo?'photo':''}"><img class="${p.train?'train':''}" src="${e(p.img)}" alt="${e(p.name)}"></div></div><div class="about"><h1>${e(p.name)}</h1><p>${e(p.text)}</p><ul>${p.list.map(x=>`<li>${e(x)}</li>`).join('')}</ul><div class="avail"><strong>${e(p.status)}</strong><p>${p.status=='Made to order'?'Currently available only as a custom order. Colour, fabric and fit can be changed for you.':p.status=='Coming soon'?'Still being finished. Write to us to hear when it is ready.':'This one was made for its owner. We can make something in the same spirit for you.'}</p><a class="btn full" href="#custom" data-ask="${p.id}">Ask about this piece</a></div>${p.more.length?`<div class="duo">${p.more.map(x=>`<img src="${e(x)}" alt="Detail of the ${e(p.name)}">`).join('')}</div>`:''}</div></section><a class="next" data-g="${n.ground}" href="#piece-${n.id}"><h2>${e(n.name)}</h2><span class="link">Next piece</span></a>${foot()}`},
-custom:()=>head('','o')+'<div class="kasavu up"></div>'+ask('h1',asked.piece)+foot(),
+home:()=>`<section class="hero weave" data-g="lilac">${head('h')}<div class="in"><div class="say"><h1 class="sign">${word}<span class="by"><em>by</em> SM</span></h1>${div}<p>Discover modern Indian elegance reimagined—every silhouette a luminous tribute to heritage, artistry, and refined craftsmanship.</p><div class="row"><a class="btn full" href="#catalog">See the catalog</a><a class="link" href="#contact">Reach out for custom orders</a></div></div><div class="show"><img class="halo" src="img/mandala.svg" alt="">${arch({...pieces[0]})}</div></div></section><div class="zari"></div>
+<section class="art"><h2>Born from a devotion to artisanal mastery, we curate contemporary Indian couture that honors tradition while embracing a modern, editorial spirit.</h2></section>
+${grid(pieces)}<div class="zari up"></div>
+<section class="closer"><div class="hd"><h2>Look closer</h2>${div}</div><figure><img src="img/d-pea2.webp" alt="Purple flowers embroidered on a sheer gold skirt"><figcaption>Butterfly pea flowers scattered along the train of the skirt.</figcaption></figure><figure><img src="img/d-kurta.webp" alt="Three flower-topped figures at the hem of an ivory kurta"><figcaption>Onam figures, crowned with flowers, at the hem of the kurta.</figcaption></figure><figure><img src="img/d-gown2.webp" alt="Cream and gold chevrons set into denim"><figcaption>Kasavu turned into chevrons at the side of the gown.</figcaption></figure></section>
+<section class="atelier" data-g="sage"><img src="img/atelier.webp" alt="Cream kurta with purple embroidery beside emerald silk, thread and gold scissors"><div class="weave" data-g="sage"><h2>Crafted for luminosity</h2>${div}<p>Each limited-edition garment is hand-finished in luxurious fabrics, blending time-honored techniques with an elevated contemporary aesthetic.</p><a class="btn" href="#contact">Reach out for custom orders</a></div></section>
+<section class="belief"><img class="halo" src="img/mandala.svg" alt=""><h2>We believe true luxury lies in the harmony of heritage and innovation, where every detail is refined and every garment tells a story.</h2></section>${foot()}`,
+catalog:()=>{const w=['All',...new Set(pieces.map(p=>p.who))];return head('c')+`<div class="zari"></div><section class="top"><h1>Catalog</h1>${div}<p>${ONLY}</p><div class="chips" role="group" aria-label="Show">${w.map(x=>`<button data-f="${e(x)}" class="${x==filter?'on':''}" aria-pressed="${x==filter}">${e(x)}</button>`).join('')}</div></section>${grid(pieces.filter(p=>filter=='All'||p.who==filter))}${foot()}`},
+piece:id=>{const i=Math.max(0,pieces.findIndex(p=>p.id==id)),p=pieces[i],n=pieces[(i+1)%pieces.length];return head('c')+`<div class="zari"></div><section class="one"><div class="weave" data-g="${p.ground}"><div class="stage">${arch(p)}</div></div><div class="about"><h1>${e(p.name)}</h1>${div}${p.text.split('\n').map(x=>`<p>${e(x)}</p>`).join('')}${p.list.length?`<ul>${p.list.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:''}<div class="avail"><strong>${e(p.status)}</strong><p>${p.status=='Coming soon'?'Reach out to hear when it is ready.':ONLY}</p><a class="btn full" href="#contact" data-ask="${p.id}">Reach out about this piece</a></div>${p.more.length?`<div class="duo">${p.more.map(x=>`<img src="${e(x)}" alt="Detail of the ${e(p.name)}">`).join('')}</div>`:''}</div></section><a class="next weave" data-g="${n.ground}" href="#piece-${n.id}"><span>Next</span><h2>${e(n.name)}</h2></a>${foot()}`},
+contact:()=>head('o')+'<div class="zari"></div>'+ask('h1',asked.piece)+foot(),
 studio:()=>`<div class="studio"><aside><b>Pieces</b><button data-new class="${draft.id?'':'on'}">+ New piece</button>${pieces.map(p=>`<button data-open="${p.id}" class="${p.id==draft.id?'on':''}">${e(p.name)}</button>`).join('')}</aside>
-<div class="edit"><div class="bar"><h1>${draft.id?'Edit piece':'New piece'}</h1><button class="pub" data-pub>Publish</button></div>${saved?`<p class="ok">Published. <a href="#piece-${saved}">See its page</a> or <a href="#collection">see it in the collection</a>.</p>`:''}
+<div class="edit"><div class="bar"><h1>${draft.id?'Edit piece':'New piece'}</h1><button class="pub" data-pub>Publish</button></div>${saved?`<p class="ok">Published. <a href="#piece-${saved}">See its page</a> or <a href="#catalog">see it in the catalog</a>.</p>`:''}
 <div class="f"><label for="s-name">Name</label><input type="text" id="s-name" data-k="name" value="${e(draft.name)}"></div>
-<div class="f"><span>Photo</span><div class="drop"><img src="${e(draft.img)}" alt="Current photo"><div><input type="file" id="s-file" accept="image/*" aria-label="Choose a photo"><small>An ordinary photo fills the panel. A cut-out stands on the colour.</small></div></div></div>
-<div class="f"><span>Background colour</span><div class="sw">${['emerald','madder','turmeric','pea','indigo','sand'].map(g=>`<button data-sw="${g}" data-g="${g}" class="${g==draft.ground?'on':''}" aria-label="${g}" aria-pressed="${g==draft.ground}" title="${g}"></button>`).join('')}</div></div>
+<div class="f"><span>Photo</span><div class="drop"><img src="${e(draft.img)}" alt="Current photo"><div><input type="file" id="s-file" accept="image/*" aria-label="Choose a photo"><small>Any upright photo works. The arch and pattern are added for you.</small></div></div></div>
+<div class="f"><span>Background colour</span><div class="sw">${['lilac','blush','powder','sage'].map(g=>`<button data-sw="${g}" data-g="${g}" class="${g==draft.ground?'on':''}" aria-label="${g}" aria-pressed="${g==draft.ground}" title="${g}"></button>`).join('')}</div></div>
 <div class="two"><div class="f"><label for="s-who">For</label><select id="s-who" data-k="who">${['Women','Men','Children'].map(x=>`<option ${x==draft.who?'selected':''}>${x}</option>`).join('')}</select></div><div class="f"><label for="s-status">Availability</label><select id="s-status" data-k="status">${['Made to order','Coming soon','Private commission'].map(x=>`<option ${x==draft.status?'selected':''}>${x}</option>`).join('')}</select></div></div>
 <div class="f"><label for="s-text">Description</label><textarea id="s-text" data-k="text">${e(draft.text)}</textarea></div>
 <div class="f"><label for="s-list">Details, one per line</label><textarea id="s-list" data-k="list">${e(draft.list.join('\n'))}</textarea></div></div>
@@ -164,9 +161,9 @@ app.addEventListener('click',ev=>{const b=ev.target.closest('[data-f],[data-ask]
  else if('copy'in d)navigator.clipboard.writeText($('pre').textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select the text to copy')});
 app.addEventListener('input',ev=>{const t=ev.target,k=t.dataset.k;if(k){draft[k]=k=='list'?t.value.split('\n').filter(x=>x.trim()):t.value;$('#pv').innerHTML=card(draft)}
  else if(t.id.startsWith('q-')&&t.id!='q-piece')asked[t.id.slice(2)]=t.value});
-app.addEventListener('change',ev=>{const f=ev.target.type=='file'&&ev.target.files[0];if(f){draft.img=URL.createObjectURL(f);draft.photo=f.type!='image/png'&&f.type!='image/webp'?1:0;draft.train=0;draft.more=[];draw(1)}
+app.addEventListener('change',ev=>{const f=ev.target.type=='file'&&ev.target.files[0];if(f){draft.img=URL.createObjectURL(f);draft.more=[];draw(1)}
  else if(ev.target.id=='q-piece')asked.piece=pieces.find(p=>p.name==ev.target.value)?.id});
-app.addEventListener('submit',ev=>{ev.preventDefault();const g=i=>$('#q-'+i).value,t=`Hello,\n\nI would like to ask about: ${g('piece')}\n${g('when')?'Needed by: '+g('when')+'\n':''}${g('text')?'\n'+g('text')+'\n':''}\n${g('name')}\n${g('mail')}`;
+app.addEventListener('submit',ev=>{ev.preventDefault();const g=i=>$('#q-'+i).value,t=`Hello,\n\nI would like to ask about: ${g('piece')}\n${g('phone')?'Phone: '+g('phone')+'\n':''}${g('text')?'\n'+g('text')+'\n':''}\n${g('name')}\n${g('mail')}`;
  $('#enq').innerHTML=`<div class="wide"><p style="margin-bottom:14px">Your email is ready. Nothing has been sent yet.</p><pre>${e(t)}</pre><div class="row"><a class="btn full" href="mailto:${MAIL}?subject=${encodeURIComponent('Custom order: '+g('piece'))}&body=${encodeURIComponent(t)}">Open in my email app</a><button type="button" class="btn" data-copy>Copy the text</button></div></div>`});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({asked,filter,draft:{...draft,img:draft.img.startsWith('blob:')?blank.img:draft.img}}));
 const start=d=>{if(d?.draft){asked=d.asked||{};draft=d.draft;filter=d.filter||'All'}draw()};hot?.ready?hot.ready(start):start(hot?.data);
