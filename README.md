@@ -26,6 +26,10 @@ The editor needs a GitHub sign-in for whoever uses it. Its real screen will be p
 name, photo (upright, with space above the head), detail photos, for (Women / Men / Children),
 availability (Made to order / Coming soon / Private commission), description, details list, display order.
 
+## Mock-up link
+
+https://binuengoor.github.io/tattvahbysm/ is served from the `gh-pages` branch, which holds only the contents of `mockup/` (`index.html` and `img/`). Pushing to `main` does not change it: copy those files to `gh-pages` and push that branch.
+
 ## Design rules
 
 Ornate but quiet, in one kasavu scheme (Binu, 2026-12-31): ivory cloth, one gold, a few jewel accents. No change of background colour from section to section.
