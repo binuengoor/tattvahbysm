@@ -23,22 +23,22 @@ The editor needs a GitHub sign-in for whoever uses it. Its real screen will be p
 
 ## Fields for a piece
 
-name, photo (upright, with space above the head), detail photos, background colour, for (Women / Men / Children),
+name, photo (upright, with space above the head), detail photos, for (Women / Men / Children),
 availability (Made to order / Coming soon / Private commission), description, details list, display order.
 
 ## Design rules
 
-Ornate but quiet: pastel, modern, toned down (Binu, 2026-12-31).
+Ornate but quiet, in one kasavu scheme (Binu, 2026-12-31): ivory cloth, one gold, a few jewel accents. No change of background colour from section to section.
 
-- Pictures are shown whole inside a fine gold arch. No cut-outs: the ivory light in the pictures leaves a fringe in hair and sheer cloth.
-- Pastel grounds from the garments: lilac `#e2dcec`, blush `#f1dfdc`, powder blue `#d9e3ea`, sage `#dbe4d8`. Page ivory `#fbf8f2`, ink `#3a3040`, zari gold `#b08a48`.
-- Each ground has its own white tone-on-tone brocade: butterfly pea, flower round, mango, lotus. It fades out behind words and pictures.
-- Gold ornament is thin lines only and stays at the edges: arch, slim zari border, divider, mandala. `mockup/tools/ornament.py` draws it.
-- `ivory-art.webp` is the gold paisley artwork from the old home page, with the centre logo smoothed away.
-- Red `#cf2436` is used only for the two dots in the name.
-- Type: Forum for titles, Alegreya Sans for text, Pinyon Script only for "by".
+- Ivory `#fcf8ee` and deeper ivory `#f6eedc` for every background. Text `#33261a`.
+- One gold for logo, lines and borders: gradient `#a87823` to `#dfb95f`. Small gold text uses `#85601c` so it stays readable.
+- Accents: green `#14493a` (main buttons, palakka stones in the border) and red `#c8102e` (logo dots, tiny centres in the ornament). Nothing else.
+- Pictures are shown whole inside a fine gold arch. No cut-outs: they leave a fringe in hair and sheer cloth.
+- Ornament stays at the edges and fades behind words: arch, kasavu border, lotus and mango brocade, divider, mandala. `mockup/tools/ornament.py` draws it.
+- The front page background is the gold artwork from the old home page (`mockup/tools/pictures.py` removes its centre logo).
+- The logo is traced from the original artwork by `mockup/tools/logo.py`: `mark.svg`, `name.svg`, `name-short.svg`.
+- Type: Forum for titles, Alegreya Sans for text.
 - Wording comes from the original site. "Ivory Reverie" became "Tattvah by SM".
-- `mockup/tools/pictures.py` lifts the printed title and logo off the picture walls and adds wall above the head.
 
 ## To confirm before building
 
@@ -46,4 +46,4 @@ Ornate but quiet: pastel, modern, toned down (Binu, 2026-12-31).
 - The kurta description: the original wording is kept, but it mentions emerald threads and draping that the picture does not show.
 - WhatsApp number, Instagram, phone: none were on the old site.
 - Real photographs: at least some current images are marked AI-generated.
-- Original vector logo. The one in the mock-up is a redraw.
+- Original vector logo, if he has one. The mock-up uses a tracing of the picture on the old site.

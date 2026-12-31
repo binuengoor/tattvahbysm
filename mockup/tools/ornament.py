@@ -1,7 +1,7 @@
-"""Draws the gold ornament as SVG: fine arch frame, slim zari border, white-on-pastel brocade, mandala, divider. Run: python3 ornament.py"""
+"""Draws the gold ornament as SVG: fine arch frame, kasavu border, brocade, mandala, divider. Run: python3 ornament.py"""
 from math import *; import os
 O=os.path.dirname(os.path.abspath(__file__))+'/../img/'
-G='<linearGradient id="z" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{x}" y2="{y}" spreadMethod="reflect"><stop stop-color="#a98344"/><stop offset=".5" stop-color="#d3b577"/><stop offset="1" stop-color="#b08a48"/></linearGradient>'
+G='<linearGradient id="z" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{x}" y2="{y}" spreadMethod="reflect"><stop stop-color="#a87823"/><stop offset=".5" stop-color="#dfb95f"/><stop offset="1" stop-color="#b4842c"/></linearGradient>'
 def save(n,w,h,body,x=260,y=180,extra=''):
     open(O+n,'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" {extra}><defs>{G.format(x=x,y=y)}</defs>{body}</svg>')
 def petal(r0,r1,w,tip=.62):  # lotus petal pointing up from centre
@@ -24,29 +24,21 @@ def leaf(l,w): return f'<path d="{petal(0,l,w)}" {F}/>'
 def sprig(): # curling vine with leaves
     return (f'<path d="M0 0C18-6 34-22 32-40C30-54 14-55 13-43C12-35 21-33 23-39" {Z} stroke-width="2" stroke-linecap="round"/>'
      +at(14,-6,leaf(19,6),1,100)+at(26,-17,leaf(17,6),1,72)+at(20,-12,leaf(13,5),1,-20)+at(32,-36,leaf(17,6),1,38)+'<circle cx="21" cy="-40" r="3.2" '+F+'/>')
-# ---------- slim zari border, repeats sideways: solid band, vine of small flowers, hairline ----------
-W=120
-L=f'{Z} stroke-width="1.2"'
-b=f'<rect width="{W}" height="5" y="41" {F}/><rect width="{W}" height="1.2" y="36" {F}/><rect width="{W}" height="1.2" y="3" {F}/>'
-b+=f'<path d="M0 20C15 8 45 8 60 20S105 32 120 20" {L}/>'
-small=ring(8,petal(2,10,3.4),0,f'{Z} stroke-width="1"')+f'<circle r="1.9" {F}/>'
-for x,y in((0,20),(60,20),(120,20)): b+=at(x,y,f'<circle r="11" fill="#fffaf0" fill-opacity=".0"/>'+small)
-for x,y,r in((22,12,55),(36,11,125),(82,28,55),(97,29,125),(29,11,0),(90,30,180)): b+=at(x,y,f'<path d="{petal(0,9,3)}" {F}/>',1,r)
+# ---------- kasavu border: a woven gold band, two fine lines, and a string of green palakka stones ----------
+W=48
+gem=lambda s:f'<g transform="scale({s})"><path d="M0-2C7 4 8.5 13 0 19C-8.5 13-7 4 0-2Z" fill="#e0bb63" stroke="#a87823" stroke-width=".8"/><path d="M0 2C4.4 6 5.4 12 0 15.8C-5.4 12-4.4 6 0 2Z" fill="#14563f"/><path d="M-1.6 7C-2.6 9-2.4 11-1.2 12.4" stroke="#7fb79c" stroke-width=".9" fill="none" stroke-linecap="round"/></g>'
+b='<defs><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8872f"/><stop offset=".45" stop-color="#e6c573"/><stop offset="1" stop-color="#b8872f"/></linearGradient></defs>'
+b+=f'<rect width="{W}" height="13" fill="url(#k)"/>'+''.join(f'<rect x="{x}" width=".7" height="13" fill="#8f651f" fill-opacity=".28"/>' for x in range(0,W,3))
+b+=f'<rect y="17" width="{W}" height="1.3" fill="#c39338"/><rect y="21" width="{W}" height=".8" fill="#c39338"/>'
+b+=at(12,24,gem(.92))+at(36,24,gem(.92))+''.join(f'<circle cx="{x}" cy="26" r="1.9" fill="#cc9c3c"/>' for x in(0,24,48))+''.join(f'<circle cx="{x}" cy="44" r="1.3" fill="#cc9c3c"/>' for x in(12,36))
 save('border.svg',W,46,b,60,30)
-# ---------- white-on-pastel brocade: tone on tone, a different flower for each ground ----------
-WH='stroke="#fff" fill="none" stroke-linecap="round"'
-def ogee(w,h): return f'M{w/2} 0C{w/2+4} {h*.16} {w} {h*.2} {w} {h/2}C{w} {h*.8} {w/2+4} {h*.84} {w/2} {h}C{w/2-4} {h*.84} 0 {h*.8} 0 {h/2}C0 {h*.2} {w/2-4} {h*.16} {w/2} 0Z'
-def ground(n,buti,w=132,h=204):
-    c=f'<path d="{ogee(w,h)}" {WH} stroke-width="1.1"/>'+at(w/2,h/2,buti)
-    for x,y in((0,0),(w,0),(0,h),(w,h)): c+=at(x,y,buti)
-    c+=''.join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="#fff"/>' for x,y in((w/2,0),(w/2,h),(0,h/2),(w,h/2)))
-    save(f'ground-{n}.svg',w,h,f'<g opacity=".62">{c}</g>')
-w1=f'{WH} stroke-width="1.3"'
+# ---------- one brocade for the whole site: gold on ivory, lotus and mango ----------
+WH='stroke="#c39338" fill="none" stroke-linecap="round"'; w1=f'{WH} stroke-width="1.2"'
+w,h=132,204
 lotus=at(0,12,''.join(f'<path d="{petal(2,l,wd)}" transform="rotate({a})" {w1}/>' for a,l,wd in((0,34,11),(-30,31,10),(30,31,10),(-60,26,8),(60,26,8)))+f'<path d="M0 4C2 12-2 18 2 24" {w1}/>')
-pookalam=ring(12,petal(9,25,5),0,w1)+ring(12,petal(5,13,3),15,'fill="#fff"')+dots(12,30,1.4,15,'fill="#fff"')
-pea=at(0,2,f'<path d="M0 8C-26 10-31-20-12-26C-6-28-2-25 0-22C2-25 6-28 12-26C31-20 26 10 0 8Z" {w1}/><path d="M0 4C-11 4-13-9-5-14C-2-15 0-13 0-12C0-13 2-15 5-14C13-9 11 4 0 4Z" {w1}/><path d="M0 8C2 16-2 21 2 29" {w1}/>'+at(0,17,f'<path d="{petal(0,14,5)}" {w1}/>',1,64)+at(0,21,f'<path d="{petal(0,14,5)}" {w1}/>',1,-64))
-mango=at(0,2,f'<path d="{P}" transform="scale(.42)" stroke="#fff" fill="none" stroke-width="3"/><path d="{P}" transform="translate(0 1.4) scale(.27)" stroke="#fff" fill="none" stroke-width="4"/>'+at(0,8,ring(6,petal(1,6,2),0,'fill="#fff"')))
-ground('lilac',pea);ground('blush',pookalam);ground('powder',mango);ground('sage',lotus)
+mango=at(0,2,f'<path d="{P}" transform="scale(.42)" {WH} stroke-width="2.9"/><path d="{P}" transform="translate(0 1.4) scale(.27)" {WH} stroke-width="4"/>'+at(0,8,ring(6,petal(1,6,2),0,'fill="#c39338"')))
+c=f'<path d="M{w/2} 0C{w/2+4} {h*.16} {w} {h*.2} {w} {h/2}C{w} {h*.8} {w/2+4} {h*.84} {w/2} {h}C{w/2-4} {h*.84} 0 {h*.8} 0 {h/2}C0 {h*.2} {w/2-4} {h*.16} {w/2} 0Z" {WH} stroke-width="1"/>'+at(w/2,h/2,lotus)+''.join(at(x,y,mango) for x,y in((0,0),(w,0),(0,h),(w,h)))
+save('brocade.svg',w,h,f'<g opacity=".3">{c}</g>')
 # ---------- mandala, hairlines only ----------
 h=f'{Z} stroke-width="1.3"'
 m=ring(8,petal(10,58,17),0,h)+ring(8,petal(14,42,8),0,h)+ring(8,petal(34,72,14),22.5,h)+f'<circle r="8" {h}/><circle r="82" {h}/>'+dots(40,89,1.6)
@@ -66,9 +58,9 @@ d=f'M{ix} {base}V{sp}'+arc(pts)+f'C{lx+22:.1f} {ly-24:.1f} {AW/2-8} {ty+34} {AW/
 save('arch-mask.svg',AW,AH,f'<path d="{d}"/>',extra='preserveAspectRatio="none"')
 sc=lambda k,j:f'transform="translate(300 549) scale({k} {j}) translate(-300 -549)"'
 f=f'<path d="{d}" {Z} stroke-width="3"/><path d="{d}" {sc(1.036,1.021)} {Z} stroke-width="3" stroke-linecap="round" stroke-dasharray="0 9"/><path d="{d}" {sc(1.068,1.04)} {Z} stroke-width="1.2"/>'
-f+=at(300,52,''.join(f'<path d="{petal(2,l,wd)}" transform="rotate({a})" {Z} stroke-width="1.4"/>' for a,l,wd in((0,40,12),(-32,35,11),(32,35,11),(-64,28,9),(64,28,9)))+f'<path d="{petal(3,22,5)}" {F}/><circle cy="7" r="2.6" {F}/>')
+f+=at(300,52,''.join(f'<path d="{petal(2,l,wd)}" transform="rotate({a})" {Z} stroke-width="1.4"/>' for a,l,wd in((0,40,12),(-32,35,11),(32,35,11),(-64,28,9),(64,28,9)))+f'<path d="{petal(3,22,5)}" {F}/><circle cy="8" r="3.4" fill="#c8102e"/>')
 save('arch.svg',AW,AH,f,300,260,'preserveAspectRatio="none"')
 # ---------- divider ----------
-v=at(120,16,ring(8,petal(2,12,4),0,f'{Z} stroke-width="1.1"')+f'<circle r="2" {F}/>')
+v=at(120,16,ring(8,petal(2,12,4),0,f'{Z} stroke-width="1.1"')+'<circle r="2.4" fill="#c8102e"/>')
 for x in(1,-1): v+=f'<g transform="translate(120 16) scale({x} 1)">{at(17,0,leaf(13,3.6),1,90)}<rect x="36" y="-.5" width="66" height="1" {F}/><circle cx="107" r="2" {F}/></g>'
 save('divider.svg',240,32,v,90,20)
